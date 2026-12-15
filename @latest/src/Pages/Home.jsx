@@ -1,12 +1,10 @@
 import Products from '../Components/Products'
-function Home({cart,incrementCart,decrementCart}) {
+function Home({ cart, incrementCart, decrementCart }) {
 
     return (
-        <>
-            <Products cart={cart}
+        <Products cart={cart}
             incrementCart={incrementCart}
-            decrementCart={decrementCart}/>
-        </>
+            decrementCart={decrementCart} />
     )
 }
 export default Home;

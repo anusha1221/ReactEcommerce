@@ -10,16 +10,28 @@ function Products({ cart, incrementCart, decrementCart }) {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        fetch("/api/products")
-            .then((res) => res.json())
-            .then((data) => {
-                setProducts(data);
-                const categories = new Set(["all", ...data.map(p => p.category)]);
-                setCategories([...categories]);
-                console.table(data);
-                setLoading(false);
-            });
-    }, [])
+    fetch("/api/products")
+        .then(res => {
+            if (!res.ok) {
+                throw new Error("Failed to fetch products");
+            }
+            return res.json();
+        })
+        .then(data => {
+            setProducts(data);
+            const uniqueCategories = new Set([
+                "all",
+                ...data.map(p => p.category)
+            ]);
+            setCategories([...uniqueCategories]);
+        })
+        .catch(error => {
+            console.error(error);
+        })
+        .finally(() => {
+            setLoading(false);
+        });
+}, []);
 
     let filteredProducts = [...products];
     if (selectedCategory !== "all") {
@@ -37,12 +49,12 @@ function Products({ cart, incrementCart, decrementCart }) {
     return (
         <>
             <div className={Styles.filters}>
-                <select onChange={(e) => setSelectedCategory(e.target.value)}>
+                <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
                     {categories.map((cat) => (
                         <option key={cat} value={cat}>{cat}</option>
                     ))}
                 </select>
-                <select onChange={(e) => setSortOrder(e.target.value)}>
+                <select value={sortOrder} onChange={(e) => setSortOrder(e.target.value)}>
                     <option value="">Sort by price</option>
                     <option value="asc">Low to High</option>
                     <option value="desc">High to Low</option>

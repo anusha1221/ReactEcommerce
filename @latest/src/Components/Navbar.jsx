@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import styles from "./Navbar.module.css";
 
-function Navbar({ cartCount }) {
+function Navbar({ cartCount }) { 
   return (
     <div className={styles.navbar}>
 

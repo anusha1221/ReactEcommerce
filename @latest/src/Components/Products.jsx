@@ -1,0 +1,63 @@
+import Styles from './Products.module.css'
+import { useState, useEffect } from "react"
+import ProductCard from './ProductCard'
+
+function Products({ cart, incrementCart, decrementCart }) {
+    const [products, setProducts] = useState([]);
+    const [categories, setCategories] = useState(["all"]);
+    const [selectedCategory, setSelectedCategory] = useState("all");
+    const [sortOrder, setSortOrder] = useState("");
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        fetch("/api/products")
+            .then((res) => res.json())
+            .then((data) => {
+                setProducts(data);
+                const categories = new Set(["all", ...data.map(p => p.category)]);
+                setCategories([...categories]);
+                console.table(data);
+                setLoading(false);
+            });
+    }, [])
+
+    let filteredProducts = [...products];
+    if (selectedCategory !== "all") {
+        filteredProducts = filteredProducts.filter(p => p.category === selectedCategory);
+    }
+    if (sortOrder === "asc") {
+        filteredProducts.sort((a, b) => a.price - b.price);
+    } else if (sortOrder === "desc") {
+        filteredProducts.sort((a, b) => b.price - a.price);
+    }
+    if (loading) return <p>Loading...</p>
+
+
+
+    return (
+        <>
+            <div className={Styles.filters}>
+                <select onChange={(e) => setSelectedCategory(e.target.value)}>
+                    {categories.map((cat) => (
+                        <option key={cat} value={cat}>{cat}</option>
+                    ))}
+                </select>
+                <select onChange={(e) => setSortOrder(e.target.value)}>
+                    <option value="">Sort by price</option>
+                    <option value="asc">Low to High</option>
+                    <option value="desc">High to Low</option>
+                </select>
+            </div>
+            <div className={Styles.productsContainer}>
+                {filteredProducts.map((product) => (
+                    <ProductCard key={product.id}
+                        product={product}
+                        cart={cart}
+                        incrementCart={incrementCart}
+                        decrementCart={decrementCart} />
+                ))}
+            </div>
+        </>
+    )
+}
+export default Products;

@@ -1,0 +1,68 @@
+.backButton {
+    display: inline-block;
+    margin: 20px 30px;
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.backButton:hover {
+    color: #007bff;
+}
+.container{
+  display:flex;
+  gap:40px;
+  padding:40px;
+}
+
+.imageSection{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.imageSection img{
+  width:250px;
+  object-fit:contain;
+}
+
+.detailsSection{
+  flex:2;
+}
+
+.price{
+  color:green;
+  margin:10px 0;
+}
+
+.category{
+  font-weight:bold;
+  margin:10px 0;
+}
+
+.description{
+  margin-top:15px;
+  line-height:1.5;
+}
+.buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.buttons button {
+    padding: 8px 16px;
+    background-color: #628968;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.buttons button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}

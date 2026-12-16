@@ -9,14 +9,21 @@ function ProductDetails({ cart, incrementCart, decrementCart }) {
     const cartItem = cart.find(item => item.id === Number(id));
     const quantity = cartItem ? cartItem.quantity : 0;
     useEffect(() => {
+        setProducts(null);
         fetch(`/api/products/${id}`)
-            .then((res) => res.json())
-            .then((data) => {
-                setProduct(data);
-                console.log(data);
-            });
-
-    }, [id])
+            .then(res => {
+            if (!res.ok) {
+                throw new Error("Product not found");
+            }
+            return res.json();
+        })
+        .then(data => {
+            setProduct(data);
+        })
+        .catch(error => {
+            console.error(error);
+        });
+}, [id]);
     if (!product) return <p>Loading...</p>
     return (
         <>

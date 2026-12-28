@@ -1,38 +1,128 @@
-import { Link } from "react-router-dom";
-import styles from "./ProductCard.module.css";
-import {useNavigate} from "react-router-dom"
+import { useNavigate } from "react-router-dom"
 import StarRating from "./StarRating";
+import Card from '@mui/material/Card';
+import CardMedia from '@mui/material/CardMedia';
+import CardContent from '@mui/material/CardContent';
+import CardActions from '@mui/material/CardActions';
+import Typography from '@mui/material/Typography';
+import IconButton from '@mui/material/IconButton';
+import RemoveIcon from '@mui/icons-material/Remove';
+import AddIcon from '@mui/icons-material/Add';
 
-function ProductCard({ product,cart,incrementCart,decrementCart }) {
-    const cartItem = cart.find(item=>item.id===product.id);
-    const navigate = useNavigate();
-    const quantity = cartItem ? cartItem.quantity:0;
+function ProductCard({ product, cart, incrementCart, decrementCart }) {
+  const cartItem = cart.find(item => item.id === product.id);
+  const navigate = useNavigate();
+  const quantity = cartItem ? cartItem.quantity : 0;
 
   return (
-    <div className={styles.card} onClick={()=>navigate(`/products/${product.id}`)}>
+    <Card
+      onClick={() => navigate(`/products/${product.id}`)}
+      sx={{
+        width: '100%',
+        height: '100%',
+        cursor: 'pointer',
+        display: 'flex',
+        flexDirection: 'column'
+      }}
+    >
+      <CardMedia
+        component="img"
+        image={product.image}
+        alt={product.title}
+        sx={{
+          height: 200,
+          width: '100%',
+          objectFit: 'contain',
+          p: 2,
+          boxSizing: 'border-box'
+        }}
+      />
 
-      <Link to={`/products/${product.id}`}>
-        <img
-          src={product.image}
-          alt={product.title}
-          className={styles.image}
-        />
-      </Link>
+      <CardContent sx={{ flexGrow: 1 }}>
+        <Typography
+          variant="subtitle1"
+          sx={{
+            fontWeight: 600,
+            minHeight: '48px',
+            display: '-webkit-box',
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden'
+          }}
+        >
+          {product.title}
+        </Typography>
 
-      <Link to={`/products/${product.id}`} className={styles.title}>
-        {product.title}
-      </Link>
+        <Typography color="success.main">
+          ${product.price.toFixed(2)}
+        </Typography>
 
-      <p className={styles.price}>${product.price}</p>
-      <StarRating rating={product.rating.rate} />
+        <StarRating rating={product.rating.rate} />
+      </CardContent>
 
-      <div className={styles.buttons}>
-        <button className={styles.btn} disabled={quantity===0} onClick={(e) => {e.stopPropagation();decrementCart(product)}}>-</button>
-        <span className={styles.quantity}>{quantity}</span>
-        <button className={styles.btn} onClick={(e)=>{e.stopPropagation();incrementCart(product)}}>+</button>
-      </div>
+      <CardActions
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          gap: 2,
+          padding: 2
+        }}
+      >
+        <IconButton
+          disabled={quantity === 0}
+          onMouseDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            decrementCart(product);
+          }}
+          sx={{
+            backgroundColor: '#eeeeee',
+            width: 32,
+            height: 32,
+            cursor: quantity === 0 ? 'not-allowed' : 'pointer',
+            '&:hover': {
+              backgroundColor: '#d6d6d6'
+            },
+            '&.Mui-disabled': {
+              backgroundColor: '#f5f5f5',
+              cursor: 'not-allowed',
+              pointerEvents: 'auto'
+            }
+          }}
+        >
+          <RemoveIcon fontSize="small" />
+        </IconButton>
 
-    </div>
+        <Typography
+          sx={{
+            fontWeight: 'bold',
+            minWidth: 20,
+            textAlign: 'center'
+          }}
+        >
+          {quantity}
+        </Typography>
+
+        <IconButton
+          onClick={(e) => {
+            e.stopPropagation();
+            incrementCart(product);
+          }}
+          sx={{
+            backgroundColor: '#e8f5e9',
+            color: '#2e7d32',
+            width: 32,
+            height: 32,
+            '&:hover': {
+              backgroundColor: '#c8e6c9'
+            }
+          }}
+        >
+          <AddIcon fontSize="small" />
+        </IconButton>
+      </CardActions>
+    </Card>
   )
 }
 

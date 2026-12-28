@@ -10,31 +10,31 @@ function Products({ cart, incrementCart, decrementCart }) {
     const [selectedCategory, setSelectedCategory] = useState("all");
     const [sortOrder, setSortOrder] = useState("");
     const [loading, setLoading] = useState(true);
-    const{searchTerm, setSearchTerm, filteredProducts} = useProductSearch(products,selectedCategory,sortOrder);
+    const { searchTerm, setSearchTerm, filteredProducts } = useProductSearch(products, selectedCategory, sortOrder);
 
     useEffect(() => {
-    fetch("/api/products")
-        .then(res => {
-            if (!res.ok) {
-                throw new Error("Failed to fetch products");
-            }
-            return res.json();
-        })
-        .then(data => {
-            setProducts(data);
-            const uniqueCategories = new Set([
-                "all",
-                ...data.map(p => p.category)
-            ]);
-            setCategories([...uniqueCategories]);
-        })
-        .catch(error => {
-            console.error(error);
-        })
-        .finally(() => {
-            setLoading(false);
-        });
-}, []);
+        fetch("/api/products")
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error("Failed to fetch products");
+                }
+                return res.json();
+            })
+            .then(data => {
+                setProducts(data);
+                const uniqueCategories = new Set([
+                    "all",
+                    ...data.map(p => p.category)
+                ]);
+                setCategories([...uniqueCategories]);
+            })
+            .catch(error => {
+                console.error(error);
+            })
+            .finally(() => {
+                setLoading(false);
+            });
+    }, []);
 
 
 
@@ -43,12 +43,14 @@ function Products({ cart, incrementCart, decrementCart }) {
         <>
             <div className={Styles.filters}>
                 <TextField
-    label="Search Products"
-    variant="outlined"
-    size="small"
-    value={searchTerm}
-    onChange={(e) => setSearchTerm(e.target.value)}
-/>
+                    label="Search Products"
+                    variant="outlined"
+                    size="small"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    sx={{ width: 280, backgroundColor: "white" }}
+
+                />
                 <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
                     {categories.map((cat) => (
                         <option key={cat} value={cat}>{cat}</option>

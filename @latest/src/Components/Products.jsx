@@ -1,6 +1,7 @@
 import Styles from './Products.module.css'
 import { useState, useEffect } from "react"
 import ProductCard from './ProductCard'
+import useProductSearch from '../hooks/useProductSearch'
 
 function Products({ cart, incrementCart, decrementCart }) {
     const [products, setProducts] = useState([]);
@@ -8,6 +9,7 @@ function Products({ cart, incrementCart, decrementCart }) {
     const [selectedCategory, setSelectedCategory] = useState("all");
     const [sortOrder, setSortOrder] = useState("");
     const [loading, setLoading] = useState(true);
+    const{searchTerm, setSearchTerm, filteredProducts} = useProductSearch(products,selectedCategory,sortOrder);
 
     useEffect(() => {
     fetch("/api/products")
@@ -33,22 +35,13 @@ function Products({ cart, incrementCart, decrementCart }) {
         });
 }, []);
 
-    let filteredProducts = [...products];
-    if (selectedCategory !== "all") {
-        filteredProducts = filteredProducts.filter(p => p.category === selectedCategory);
-    }
-    if (sortOrder === "asc") {
-        filteredProducts.sort((a, b) => a.price - b.price);
-    } else if (sortOrder === "desc") {
-        filteredProducts.sort((a, b) => b.price - a.price);
-    }
-    if (loading) return <p>Loading...</p>
 
 
 
     return (
         <>
             <div className={Styles.filters}>
+                <input type="text" placeholder="searchProducts...." value={searchTerm} onChange={(e)=>setSearchTerm(e.target.value)}/>
                 <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
                     {categories.map((cat) => (
                         <option key={cat} value={cat}>{cat}</option>

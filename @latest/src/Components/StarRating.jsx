@@ -4,7 +4,7 @@ function StarRating({ rating }) {
     return (
         <div>
             {[...Array(5)].map((_, index) => (
-                <span key={index} className={index < roundedRating ? Styles.filled : Styles.empty}>
+                <span key={index} className={index < roundedRating ? Styles.filled : Styles.empty}> 
                     {index < roundedRating ? "★" : "☆"}
                 </span>
             ))}({roundedRating})

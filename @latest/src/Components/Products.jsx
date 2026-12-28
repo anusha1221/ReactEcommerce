@@ -2,6 +2,7 @@ import Styles from './Products.module.css'
 import { useState, useEffect } from "react"
 import ProductCard from './ProductCard'
 import useProductSearch from '../hooks/useProductSearch'
+import TextField from '@mui/material/TextField';
 
 function Products({ cart, incrementCart, decrementCart }) {
     const [products, setProducts] = useState([]);
@@ -41,7 +42,13 @@ function Products({ cart, incrementCart, decrementCart }) {
     return (
         <>
             <div className={Styles.filters}>
-                <input type="text" placeholder="searchProducts...." value={searchTerm} onChange={(e)=>setSearchTerm(e.target.value)}/>
+                <TextField
+    label="Search Products"
+    variant="outlined"
+    size="small"
+    value={searchTerm}
+    onChange={(e) => setSearchTerm(e.target.value)}
+/>
                 <select value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
                     {categories.map((cat) => (
                         <option key={cat} value={cat}>{cat}</option>

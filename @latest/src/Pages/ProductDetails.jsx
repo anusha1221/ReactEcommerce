@@ -9,7 +9,7 @@ function ProductDetails({ cart, incrementCart, decrementCart }) {
     const cartItem = cart.find(item => item.id === Number(id));
     const quantity = cartItem ? cartItem.quantity : 0;
     useEffect(() => {
-        setProducts(null);
+        setProduct(null);
         fetch(`/api/products/${id}`)
             .then(res => {
             if (!res.ok) {
@@ -31,30 +31,34 @@ function ProductDetails({ cart, incrementCart, decrementCart }) {
                 ← Back to Home
             </Link>
             <div className={styles.container}>
-                <div className={styles.imageSection}>
-                    <img src={product.image} alt={product.title} />
-                </div>
-                <div className={styles.detailsSection}>
-                    <h2>{product.title}</h2>
-                    <StarRating rating={product.rating.rate} />
-                    <p className={styles.description}>{product.description}</p>
-                    <p className={styles.price}>${product.price.toFixed(2)}</p>
-                    <p className={styles.category}>Category: {product.category}</p>
-                </div>
-                <div className={styles.buttons}>
-                    <button
-                        disabled={quantity === 0}
-                        onClick={() => decrementCart(product)}>
-                        -
-                    </button>
+    <div className={styles.imageSection}>
+        <img src={product.image} alt={product.title} />
+    </div>
 
-                    <span>{quantity}</span>
+    <div className={styles.detailsSection}>
+        <h2>{product.title}</h2>
+        <StarRating rating={product.rating.rate} />
 
-                    <button onClick={() => incrementCart(product)}>
-                        +
-                    </button>
-                </div>
-            </div>
+        <p className={styles.description}>{product.description}</p>
+        <p className={styles.price}>${product.price.toFixed(2)}</p>
+        <p className={styles.category}>Category: {product.category}</p>
+
+        <div className={styles.buttons}>
+            <button
+                disabled={quantity === 0}
+                onClick={() => decrementCart(product)}
+            >
+                -
+            </button>
+
+            <span>{quantity}</span>
+
+            <button onClick={() => incrementCart(product)}>
+                +
+            </button>
+        </div>
+    </div>
+</div>
         </>
     )
 }

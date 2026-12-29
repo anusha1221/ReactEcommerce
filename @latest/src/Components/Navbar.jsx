@@ -5,8 +5,11 @@ import Typography from '@mui/material/Typography';
 import Badge from '@mui/material/Badge';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import { Link } from 'react-router-dom';
+import { useContext } from 'react';
+import { CartContext } from '../context/CartContext';
 
-function Navbar({ cartCount }) {
+function Navbar() {
+  const { totalCartCount } = useContext(CartContext);
     return (
         <AppBar position="static">
             <Toolbar>
@@ -23,7 +26,7 @@ function Navbar({ cartCount }) {
                     Ecommerce
                 </Typography>
 
-                <Badge badgeContent={cartCount} color="error">
+                <Badge badgeContent={totalCartCount} color="error">
                     <ShoppingCartIcon />
                 </Badge>
                 <Typography sx={{ ml: 1 }}>

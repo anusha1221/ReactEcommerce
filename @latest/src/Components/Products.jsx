@@ -3,8 +3,11 @@ import { useState, useEffect } from "react"
 import ProductCard from './ProductCard'
 import useProductSearch from '../hooks/useProductSearch'
 import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
+import Grid from '@mui/material/Grid';
 
-function Products({ cart, incrementCart, decrementCart }) {
+
+function Products() {
     const [products, setProducts] = useState([]);
     const [categories, setCategories] = useState(["all"]);
     const [selectedCategory, setSelectedCategory] = useState("all");
@@ -36,9 +39,6 @@ function Products({ cart, incrementCart, decrementCart }) {
             });
     }, []);
 
-
-
-
     return (
         <>
             <div className={Styles.filters}>
@@ -62,15 +62,30 @@ function Products({ cart, incrementCart, decrementCart }) {
                     <option value="desc">High to Low</option>
                 </select>
             </div>
-            <div className={Styles.productsContainer}>
-                {filteredProducts.map((product) => (
-                    <ProductCard key={product.id}
-                        product={product}
-                        cart={cart}
-                        incrementCart={incrementCart}
-                        decrementCart={decrementCart} />
-                ))}
-            </div>
+
+            {filteredProducts.length === 0 ? (
+                <Typography
+                    variant="h6"
+
+                    sx={{ mt: 5, color: "text.secondary", textAlign: "center" }}
+                >
+                    {searchTerm.trim()
+                        ? `No products found for "${searchTerm}"`
+                        : "No products available"}
+                </Typography>
+            ) : (
+                <Grid container spacing={3} sx={{ p: 3 }}>
+                    {filteredProducts.map((product) => (
+                        <Grid
+                            key={product.id}
+                            size={{ xs: 12, sm: 6, md: 4, lg: 3 }}
+                        >
+                            <ProductCard product={product} />
+                        </Grid>
+                    ))}
+                </Grid>
+            )}
+
         </>
     )
 }

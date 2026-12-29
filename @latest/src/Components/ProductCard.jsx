@@ -8,8 +8,11 @@ import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import RemoveIcon from '@mui/icons-material/Remove';
 import AddIcon from '@mui/icons-material/Add';
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 
-function ProductCard({ product, cart, incrementCart, decrementCart }) {
+function ProductCard({product}) {
+  const { cart, incrementCart, decrementCart } = useContext(CartContext);
   const cartItem = cart.find(item => item.id === product.id);
   const navigate = useNavigate();
   const quantity = cartItem ? cartItem.quantity : 0;

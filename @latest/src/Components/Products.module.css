@@ -8,7 +8,6 @@
   box-sizing: border-box;
 }
 
-/* Style both dropdowns */
 .filters select {
   min-width: 160px;
   height: 40px;
@@ -25,34 +24,8 @@
   border-color: #1976d2;
 }
 
-.productsContainer {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  padding: 24px;
-  max-width: 1440px;
-  margin: 0 auto;
-  box-sizing: border-box;
-}
-
-@media (max-width: 1100px) {
-  .productsContainer {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 800px) {
-  .productsContainer {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 500px) {
   .filters {
     flex-wrap: wrap;
-  }
-
-  .productsContainer {
-    grid-template-columns: 1fr;
   }
 }
